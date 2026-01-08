@@ -1,0 +1,251 @@
+version: '3.8'
+
+services:
+  # Infrastructure Services
+  postgres:
+    image: postgres:15-alpine
+    container_name: library-postgres
+    environment:
+      POSTGRES_DB: library_db
+      POSTGRES_USER: library_user
+      POSTGRES_PASSWORD: library_password
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - library-network
+
+  zookeeper:
+    image: confluentinc/cp-zookeeper:7.4.0
+    container_name: library-zookeeper
+    environment:
+      ZOOKEEPER_CLIENT_PORT: 2181
+      ZOOKEEPER_TICK_TIME: 2000
+    ports:
+      - "2181:2181"
+    volumes:
+      - zookeeper_data:/var/lib/zookeeper/data
+      - zookeeper_logs:/var/lib/zookeeper/log
+    networks:
+      - library-network
+
+  kafka:
+    image: confluentinc/cp-kafka:7.4.0
+    container_name: library-kafka
+    depends_on:
+      - zookeeper
+    ports:
+      - "9092:9092"
+      - "29092:29092"
+    environment:
+      KAFKA_BROKER_ID: 1
+      KAFKA_ZOOKEEPER_CONNECT: zookeeper:2181
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:29092,PLAINTEXT_HOST://localhost:9092
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: PLAINTEXT:PLAINTEXT,PLAINTEXT_HOST:PLAINTEXT
+      KAFKA_INTER_BROKER_LISTENER_NAME: PLAINTEXT
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_AUTO_CREATE_TOPICS_ENABLE: true
+    volumes:
+      - kafka_data:/var/lib/kafka/data
+    networks:
+      - library-network
+
+  # Spring Cloud Infrastructure
+  eureka-server:
+    build: ./eureka-server
+    container_name: library-eureka-server
+    ports:
+      - "8761:8761"
+    environment:
+      SPRING_PROFILES_ACTIVE: docker
+    networks:
+      - library-network
+    restart: unless-stopped
+
+  config-server:
+    build: ./config-server
+    container_name: library-config-server
+    ports:
+      - "8888:8888"
+    environment:
+      SPRING_PROFILES_ACTIVE: docker
+      ENCRYPT_KEY: mysecretkey
+    volumes:
+      - ./config-server/src/main/resources/config:/config-repo
+    networks:
+      - library-network
+    restart: unless-stopped
+
+  # API Gateway
+  api-gateway:
+    build: ./api-gateway
+    container_name: library-api-gateway
+    ports:
+      - "8080:8080"
+    environment:
+      SPRING_PROFILES_ACTIVE: docker
+      EUREKA_CLIENT_SERVICE_URL_DEFAULTZONE: http://eureka-server:8761/eureka
+      SPRING_CLOUD_CONFIG_URI: http://config-server:8888
+    depends_on:
+      - eureka-server
+      - config-server
+    networks:
+      - library-network
+    restart: unless-stopped
+
+  # Business Microservices
+  book-service:
+    build: ./book-service
+    container_name: library-book-service
+    ports:
+      - "8081:8081"
+    environment:
+      SPRING_PROFILES_ACTIVE: docker
+      EUREKA_CLIENT_SERVICE_URL_DEFAULTZONE: http://eureka-server:8761/eureka
+      SPRING_CLOUD_CONFIG_URI: http://config-server:8888
+      DATABASE_URL: jdbc:postgresql://postgres:5432/library_db
+      DATABASE_USERNAME: library_user
+      DATABASE_PASSWORD: library_password
+      KAFKA_BOOTSTRAP_SERVERS: kafka:29092
+    depends_on:
+      - postgres
+      - kafka
+      - eureka-server
+      - config-server
+    networks:
+      - library-network
+    restart: unless-stopped
+
+  user-service:
+    build: ./user-service
+    container_name: library-user-service
+    ports:
+      - "8082:8082"
+    environment:
+      SPRING_PROFILES_ACTIVE: docker
+      EUREKA_CLIENT_SERVICE_URL_DEFAULTZONE: http://eureka-server:8761/eureka
+      SPRING_CLOUD_CONFIG_URI: http://config-server:8888
+      DATABASE_URL: jdbc:postgresql://postgres:5432/library_db
+      DATABASE_USERNAME: library_user
+      DATABASE_PASSWORD: library_password
+    depends_on:
+      - postgres
+      - eureka-server
+      - config-server
+    networks:
+      - library-network
+    restart: unless-stopped
+
+  loan-service:
+    build: ./loan-service
+    container_name: library-loan-service
+    ports:
+      - "8083:8083"
+    environment:
+      SPRING_PROFILES_ACTIVE: docker
+      EUREKA_CLIENT_SERVICE_URL_DEFAULTZONE: http://eureka-server:8761/eureka
+      SPRING_CLOUD_CONFIG_URI: http://config-server:8888
+      DATABASE_URL: jdbc:postgresql://postgres:5432/library_db
+      DATABASE_USERNAME: library_user
+      DATABASE_PASSWORD: library_password
+      KAFKA_BOOTSTRAP_SERVERS: kafka:29092
+    depends_on:
+      - postgres
+      - kafka
+      - eureka-server
+      - config-server
+    networks:
+      - library-network
+    restart: unless-stopped
+
+  notification-service:
+    build: ./notification-service
+    container_name: library-notification-service
+    ports:
+      - "8084:8084"
+    environment:
+      SPRING_PROFILES_ACTIVE: docker
+      EUREKA_CLIENT_SERVICE_URL_DEFAULTZONE: http://eureka-server:8761/eureka
+      SPRING_CLOUD_CONFIG_URI: http://config-server:8888
+      KAFKA_BOOTSTRAP_SERVERS: kafka:29092
+    depends_on:
+      - kafka
+      - eureka-server
+      - config-server
+    networks:
+      - library-network
+    restart: unless-stopped
+
+  reservation-service:
+    build: ./reservation-service
+    container_name: library-reservation-service
+    ports:
+      - "8085:8085"
+    environment:
+      SPRING_PROFILES_ACTIVE: docker
+      EUREKA_CLIENT_SERVICE_URL_DEFAULTZONE: http://eureka-server:8761/eureka
+      SPRING_CLOUD_CONFIG_URI: http://config-server:8888
+      DATABASE_URL: jdbc:postgresql://postgres:5432/library_db
+      DATABASE_USERNAME: library_user
+      DATABASE_PASSWORD: library_password
+    depends_on:
+      - postgres
+      - eureka-server
+      - config-server
+    networks:
+      - library-network
+    restart: unless-stopped
+
+  compte-service:
+    build: ./compte-service
+    container_name: library-compte-service
+    ports:
+      - "8086:8086"
+    environment:
+      SPRING_PROFILES_ACTIVE: docker
+      EUREKA_CLIENT_SERVICE_URL_DEFAULTZONE: http://eureka-server:8761/eureka
+      SPRING_CLOUD_CONFIG_URI: http://config-server:8888
+      DATABASE_URL: jdbc:postgresql://postgres:5432/library_db
+      DATABASE_USERNAME: library_user
+      DATABASE_PASSWORD: library_password
+      JWT_SECRET: myjwtsecretkey
+      JWT_EXPIRATION: 86400000
+    depends_on:
+      - postgres
+      - eureka-server
+      - config-server
+    networks:
+      - library-network
+    restart: unless-stopped
+
+  # Frontend (to be implemented)
+  # frontend:
+  #   build: ./frontend
+  #   container_name: library-frontend
+  #   ports:
+  #     - "80:80"
+  #   environment:
+  #     API_GATEWAY_URL: http://api-gateway:8080
+  #   depends_on:
+  #     - api-gateway
+  #   networks:
+  #     - library-network
+  #   restart: unless-stopped
+
+volumes:
+  postgres_data:
+    driver: local
+  zookeeper_data:
+    driver: local
+  zookeeper_logs:
+    driver: local
+  kafka_data:
+    driver: local
+
+networks:
+  library-network:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.20.0.0/16

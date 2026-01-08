@@ -1,0 +1,15 @@
+com/library/notificationservice/model/Notification$NotificationStatus.class
+com/library/notificationservice/dto/BookEvent.class
+com/library/notificationservice/dto/UserEvent.class
+com/library/notificationservice/controller/NotificationController.class
+com/library/notificationservice/kafka/LoanEventConsumer.class
+com/library/notificationservice/dto/ReservationEvent.class
+com/library/notificationservice/kafka/ReservationEventConsumer.class
+com/library/notificationservice/dto/NotificationResponse.class
+com/library/notificationservice/NotificationServiceApplication.class
+com/library/notificationservice/model/Notification$NotificationType.class
+com/library/notificationservice/service/NotificationService.class
+com/library/notificationservice/dto/NotificationResponse$NotificationResponseBuilder.class
+com/library/notificationservice/model/Notification.class
+com/library/notificationservice/repository/NotificationRepository.class
+com/library/notificationservice/dto/LoanEvent.class

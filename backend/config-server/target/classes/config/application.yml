@@ -1,0 +1,5 @@
+# Configuration par défaut pour tous les services
+spring:
+  application:
+    name: default-config
+

@@ -1,0 +1,411 @@
+/* Import Angular Material theme */
+@import '@angular/material/theming';
+@import '@angular/material/core';
+
+/* Custom Alexandria Theme Variables */
+$alexandria-primary: #8B4513; // Saddle Brown
+$alexandria-secondary: #DAA520; // Goldenrod
+$alexandria-accent: #CD853F; // Peru
+$alexandria-background: #F5F5DC; // Beige
+$alexandria-surface: #FAF0E6; // Linen
+$alexandria-text: #2F1B14; // Dark Brown
+$alexandria-text-secondary: #8B7355; // Burlywood
+
+/* Custom Material Theme */
+$alexandria-theme: mat-light-theme((
+  color: (
+    primary: $alexandria-primary,
+    accent: $alexandria-accent,
+    warn: #DC143C, // Crimson
+  ),
+  typography: 'Cinzel',
+  density: 0,
+));
+
+@include mat-core();
+@include angular-material-theme($alexandria-theme);
+
+/* Global Styles - Alexandria Library Theme */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Lato', 'Georgia', serif;
+  background: linear-gradient(135deg, $alexandria-background 0%, #F0E68C 100%);
+  color: $alexandria-text;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+.app-container {
+  min-height: 100vh;
+  background-image:
+    radial-gradient(circle at 20% 80%, rgba(139, 69, 19, 0.1) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba(218, 165, 32, 0.1) 0%, transparent 50%),
+    radial-gradient(circle at 40% 40%, rgba(205, 133, 63, 0.1) 0%, transparent 50%);
+  position: relative;
+}
+
+/* Ancient Library Styling */
+.library-header {
+  background: linear-gradient(135deg, $alexandria-primary 0%, $alexandria-secondary 100%);
+  color: white;
+  padding: 2rem;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 20"><defs><pattern id="columns" patternUnits="userSpaceOnUse" width="20" height="20"><rect width="2" height="20" fill="rgba(255,255,255,0.1)"/><rect x="18" width="2" height="20" fill="rgba(255,255,255,0.1)"/></pattern></defs><rect width="100" height="20" fill="url(%23columns)"/></svg>');
+    opacity: 0.3;
+  }
+
+  h1 {
+    font-family: 'Cinzel', serif;
+    font-size: 3rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+    position: relative;
+    z-index: 1;
+  }
+
+  p {
+    font-family: 'Lato', sans-serif;
+    font-size: 1.2rem;
+    opacity: 0.9;
+    position: relative;
+    z-index: 1;
+  }
+}
+
+.library-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+/* Card styling with parchment effect */
+.library-card {
+  background: $alexandria-surface;
+  border: 2px solid $alexandria-secondary;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(139, 69, 19, 0.2);
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, $alexandria-primary, $alexandria-secondary, $alexandria-accent);
+  }
+
+  &:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 16px rgba(139, 69, 19, 0.3);
+  }
+
+  .card-header {
+    background: linear-gradient(135deg, $alexandria-primary 0%, $alexandria-secondary 50%, $alexandria-accent 100%);
+    color: white;
+    padding: 1rem;
+    font-family: 'Cinzel', serif;
+    font-weight: 600;
+  }
+
+  .card-content {
+    padding: 1.5rem;
+  }
+}
+
+/* Button styling */
+.library-btn {
+  background: linear-gradient(135deg, $alexandria-primary 0%, $alexandria-secondary 100%);
+  color: white;
+  border: none;
+  padding: 0.75rem 1.5rem;
+  border-radius: 4px;
+  font-family: 'Cinzel', serif;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  position: relative;
+  overflow: hidden;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+    transition: left 0.5s;
+  }
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(139, 69, 19, 0.3);
+
+    &::before {
+      left: 100%;
+    }
+  }
+
+  &.secondary {
+    background: linear-gradient(135deg, $alexandria-accent 0%, $alexandria-secondary 100%);
+  }
+
+  &.outline {
+    background: transparent;
+    color: $alexandria-primary;
+    border: 2px solid $alexandria-primary;
+
+    &:hover {
+      background: $alexandria-primary;
+      color: white;
+    }
+  }
+}
+
+/* Navigation styling */
+.library-nav {
+  background: rgba(139, 69, 19, 0.9);
+  backdrop-filter: blur(10px);
+  border-bottom: 2px solid $alexandria-secondary;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+
+  .nav-link {
+    color: white;
+    font-family: 'Cinzel', serif;
+    font-weight: 500;
+    text-decoration: none;
+    padding: 1rem 1.5rem;
+    transition: all 0.3s ease;
+    position: relative;
+
+    &::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      width: 0;
+      height: 2px;
+      background: $alexandria-secondary;
+      transition: all 0.3s ease;
+      transform: translateX(-50%);
+    }
+
+    &:hover {
+      color: $alexandria-secondary;
+
+      &::after {
+        width: 100%;
+      }
+    }
+
+    &.active {
+      color: $alexandria-secondary;
+
+      &::after {
+        width: 100%;
+      }
+    }
+  }
+}
+
+/* Form styling */
+.library-form {
+  .form-group {
+    margin-bottom: 1.5rem;
+
+    label {
+      display: block;
+      font-family: 'Cinzel', serif;
+      font-weight: 500;
+      color: $alexandria-text;
+      margin-bottom: 0.5rem;
+    }
+
+    input, textarea, select {
+      width: 100%;
+      padding: 0.75rem;
+      border: 2px solid $alexandria-secondary;
+      border-radius: 4px;
+      font-family: 'Lato', sans-serif;
+      background: $alexandria-surface;
+      transition: border-color 0.3s ease;
+
+      &:focus {
+        outline: none;
+        border-color: $alexandria-primary;
+        box-shadow: 0 0 0 3px rgba(139, 69, 19, 0.1);
+      }
+    }
+  }
+}
+
+/* Book grid styling */
+.books-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 2rem;
+  margin: 2rem 0;
+}
+
+.book-card {
+  background: $alexandria-surface;
+  border: 2px solid $alexandria-secondary;
+  border-radius: 8px;
+  overflow: hidden;
+  transition: all 0.3s ease;
+  cursor: pointer;
+
+  &:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 16px rgba(139, 69, 19, 0.3);
+  }
+
+  .book-cover {
+    height: 200px;
+    background: linear-gradient(135deg, $alexandria-primary 0%, $alexandria-secondary 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+
+    &::before {
+      content: '📚';
+      font-size: 4rem;
+      opacity: 0.7;
+    }
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+
+  .book-info {
+    padding: 1rem;
+
+    .book-title {
+      font-family: 'Cinzel', serif;
+      font-weight: 600;
+      font-size: 1.2rem;
+      color: $alexandria-text;
+      margin-bottom: 0.5rem;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .book-author {
+      color: $alexandria-text-secondary;
+      font-style: italic;
+      margin-bottom: 0.5rem;
+    }
+
+    .book-details {
+      font-size: 0.9rem;
+      color: $alexandria-text-secondary;
+      margin-bottom: 1rem;
+    }
+  }
+}
+
+/* Search bar styling */
+.search-container {
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(10px);
+  border-radius: 50px;
+  padding: 1rem 2rem;
+  margin: 2rem 0;
+  box-shadow: 0 4px 12px rgba(139, 69, 19, 0.2);
+
+  .search-input {
+    border: none;
+    background: transparent;
+    font-size: 1.1rem;
+    width: 100%;
+    outline: none;
+    font-family: 'Lato', sans-serif;
+
+    &::placeholder {
+      color: $alexandria-text-secondary;
+    }
+  }
+}
+
+/* Loading animation */
+.loading-spinner {
+  display: inline-block;
+  width: 40px;
+  height: 40px;
+  border: 4px solid $alexandria-secondary;
+  border-radius: 50%;
+  border-top-color: transparent;
+  animation: spin 1s ease-in-out infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .library-header {
+    padding: 1rem;
+
+    h1 {
+      font-size: 2rem;
+    }
+  }
+
+  .library-content {
+    padding: 1rem;
+  }
+
+  .books-grid {
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 1rem;
+  }
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: $alexandria-background;
+}
+
+::-webkit-scrollbar-thumb {
+  background: $alexandria-primary;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: $alexandria-secondary;
+}

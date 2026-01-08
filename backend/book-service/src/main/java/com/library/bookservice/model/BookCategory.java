@@ -1,0 +1,38 @@
+package com.library.bookservice.model;
+
+public enum BookCategory {
+    FICTION,
+    NON_FICTION,
+    SCIENCE,
+    HISTORY,
+    BIOGRAPHY,
+    TECHNOLOGY,
+    PROGRAMMING,
+    FANTASY,
+    SCIENCE_FICTION,
+    MYSTERY,
+    THRILLER,
+    ROMANCE,
+    HORROR,
+    CHILDREN,
+    YOUNG_ADULT,
+    POETRY,
+    DRAMA,
+    ART,
+    COOKBOOK,
+    TRAVEL,
+    SELF_HELP,
+    BUSINESS,
+    ECONOMICS,
+    PHILOSOPHY,
+    RELIGION,
+    HEALTH,
+    SPORTS,
+    COMICS,
+    GRAPHIC_NOVEL,
+    MANGA,
+    EDUCATION,
+    REFERENCE,
+    OTHER
+}
+

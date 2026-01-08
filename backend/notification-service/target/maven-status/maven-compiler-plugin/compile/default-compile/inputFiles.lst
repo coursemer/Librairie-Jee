@@ -1,0 +1,12 @@
+/Users/reema/Desktop/Library/backend/notification-service/src/main/java/com/library/notificationservice/dto/LoanEvent.java
+/Users/reema/Desktop/Library/backend/notification-service/src/main/java/com/library/notificationservice/controller/NotificationController.java
+/Users/reema/Desktop/Library/backend/notification-service/src/main/java/com/library/notificationservice/repository/NotificationRepository.java
+/Users/reema/Desktop/Library/backend/notification-service/src/main/java/com/library/notificationservice/dto/NotificationResponse.java
+/Users/reema/Desktop/Library/backend/notification-service/src/main/java/com/library/notificationservice/kafka/LoanEventConsumer.java
+/Users/reema/Desktop/Library/backend/notification-service/src/main/java/com/library/notificationservice/dto/BookEvent.java
+/Users/reema/Desktop/Library/backend/notification-service/src/main/java/com/library/notificationservice/dto/ReservationEvent.java
+/Users/reema/Desktop/Library/backend/notification-service/src/main/java/com/library/notificationservice/model/Notification.java
+/Users/reema/Desktop/Library/backend/notification-service/src/main/java/com/library/notificationservice/NotificationServiceApplication.java
+/Users/reema/Desktop/Library/backend/notification-service/src/main/java/com/library/notificationservice/kafka/ReservationEventConsumer.java
+/Users/reema/Desktop/Library/backend/notification-service/src/main/java/com/library/notificationservice/service/NotificationService.java
+/Users/reema/Desktop/Library/backend/notification-service/src/main/java/com/library/notificationservice/dto/UserEvent.java

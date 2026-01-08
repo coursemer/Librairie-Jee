@@ -1,0 +1,13 @@
+/Users/reema/Desktop/Library/backend/book-service/src/main/java/com/library/bookservice/service/BookService.java
+/Users/reema/Desktop/Library/backend/book-service/src/main/java/com/library/bookservice/repository/BookRepository.java
+/Users/reema/Desktop/Library/backend/book-service/src/main/java/com/library/bookservice/exception/NoAvailableCopiesException.java
+/Users/reema/Desktop/Library/backend/book-service/src/main/java/com/library/bookservice/exception/BookAlreadyExistsException.java
+/Users/reema/Desktop/Library/backend/book-service/src/main/java/com/library/bookservice/model/Book.java
+/Users/reema/Desktop/Library/backend/book-service/src/main/java/com/library/bookservice/dto/BookResponse.java
+/Users/reema/Desktop/Library/backend/book-service/src/main/java/com/library/bookservice/exception/GlobalExceptionHandler.java
+/Users/reema/Desktop/Library/backend/book-service/src/main/java/com/library/bookservice/exception/BookNotFoundException.java
+/Users/reema/Desktop/Library/backend/book-service/src/main/java/com/library/bookservice/controller/BookController.java
+/Users/reema/Desktop/Library/backend/book-service/src/main/java/com/library/bookservice/config/ValidationConfig.java
+/Users/reema/Desktop/Library/backend/book-service/src/main/java/com/library/bookservice/config/KafkaConfig.java
+/Users/reema/Desktop/Library/backend/book-service/src/main/java/com/library/bookservice/dto/BookRequest.java
+/Users/reema/Desktop/Library/backend/book-service/src/main/java/com/library/bookservice/BookServiceApplication.java

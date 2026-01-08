@@ -1,0 +1,11 @@
+/Users/reema/Desktop/Library/backend/user-service/src/main/java/com/library/userservice/exception/UserNotFoundException.java
+/Users/reema/Desktop/Library/backend/user-service/src/main/java/com/library/userservice/exception/GlobalExceptionHandler.java
+/Users/reema/Desktop/Library/backend/user-service/src/main/java/com/library/userservice/controller/UserController.java
+/Users/reema/Desktop/Library/backend/user-service/src/main/java/com/library/userservice/repository/UserRepository.java
+/Users/reema/Desktop/Library/backend/user-service/src/main/java/com/library/userservice/UserServiceApplication.java
+/Users/reema/Desktop/Library/backend/user-service/src/main/java/com/library/userservice/service/UserService.java
+/Users/reema/Desktop/Library/backend/user-service/src/main/java/com/library/userservice/dto/UserResponse.java
+/Users/reema/Desktop/Library/backend/user-service/src/main/java/com/library/userservice/dto/UserRequest.java
+/Users/reema/Desktop/Library/backend/user-service/src/main/java/com/library/userservice/exception/EmailAlreadyExistsException.java
+/Users/reema/Desktop/Library/backend/user-service/src/main/java/com/library/userservice/model/User.java
+/Users/reema/Desktop/Library/backend/user-service/src/main/java/com/library/userservice/config/KafkaConfig.java
